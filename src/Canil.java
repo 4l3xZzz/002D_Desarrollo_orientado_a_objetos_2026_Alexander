@@ -1,37 +1,39 @@
 public class Canil {
-
-   
-   public static void main(String[] args) {
     
-   Perro perro_de_camilo = new Perro();
+public static void main(String[] args) {
+     
+    System.out.println("***Bienvenido al Caníl***");
 
-   Perro perro_de_alexander = new Perro();
+    Perro perro_del_profe = new Perro();
+    perro_del_profe.nombre = "Gimli";
+    perro_del_profe.edad = 6;
+    perro_del_profe.peso = 40.5;
+    perro_del_profe.tiene_vacuna = false;
 
-   Perro perro_de_rogelio = new Perro();
+    Perro perro_del_alex = new Perro();
+    perro_del_alex.nombre = "Sasha";
+    perro_del_alex.edad = 2;
+    perro_del_alex.peso = 42;
+    perro_del_alex.tiene_vacuna = true;
 
-   perro_de_camilo.nombre = "Porky";
-   perro_de_camilo.edad = 5;
-   perro_de_camilo.raza = "Quiltro";
-   perro_de_camilo.peso = 40.5;
-   perro_de_camilo.vacuna = true;
-
-   perro_de_alexander.nombre = "Sacha";
-   perro_de_alexander.edad = 2;
-   perro_de_alexander.raza = "Pastor Alemán";
-   perro_de_alexander.peso = 30.5;
-   perro_de_alexander.vacuna = true;
-
-   perro_de_rogelio.nombre = "Almendra";
-   perro_de_rogelio.edad = 4;
-   perro_de_rogelio.raza = "Quiltro";
-   perro_de_rogelio.peso = 4;
-   perro_de_rogelio.vacuna = true;
-   
-    System.out.println("Los siguientes perritos entraron al canil");
-   System.out.println(perro_de_alexander.nombre);
-   System.out.println(perro_de_camilo.nombre);
-   String ladrido = perro_de_camilo.ladrar();
-   System.out.println(ladrido);
-   System.out.println(perro_de_rogelio.nombre);
+    if (perro_del_alex.edad > 2) {
+        System.out.println("Su perro tiene más de 2 años. Su edad es " + perro_del_alex.edad);
+    } else {
+        System.out.println("Su perro no tiene más de 2 años. Su edad es " + perro_del_alex.edad);
     }
+
+    if (perro_del_alex.peso > 20) {
+        System.out.println("Tu perro esta guatoncito. Tu perro pesa " + perro_del_alex.peso);
+    } else {
+        System.out.println("Tiene un peso promedio. Su peso es de " + perro_del_alex.peso);
+    }
+
+    if (perro_del_alex.tiene_vacuna = true){
+        System.out.println("Para su fortuna el perro puede ingresar debido a que se encuentra vacunado");
+    } else {
+        System.out.println("Para su infortunio su perro no puede ingresar debido a que no esta vacunado");
+    }
+ System.out.println("***Gracias por su visita***");
+}
+
 }
