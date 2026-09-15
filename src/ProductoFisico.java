@@ -17,7 +17,7 @@ public class ProductoFisico extends Producto{
 
     @Override
     public String mostrarInfo() {
-        return super.mostrarInfo() + " . Costo de envio" + this.costoEnvio;
+        return super.mostrarInfo() + " . Costo de envio: $" + this.costoEnvio + " El precio final es de: $" + this.calcularPrecioFinal();
     }
 
     

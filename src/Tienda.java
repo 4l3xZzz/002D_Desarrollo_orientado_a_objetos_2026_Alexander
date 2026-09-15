@@ -43,9 +43,11 @@ public class Tienda {
 
       System.out.println("4. Vender producto");
 
-      System.out.println("5. Resumen del inventario");
+      System.out.println("5. Resumen de inventario");
 
       System.out.println("6. Salir");
+
+      System.out.println("7. Agregar datos de prueba");
 
 
 
@@ -73,7 +75,7 @@ public class Tienda {
 
         case "3":
 
-
+          buscarProductoPorNombre();
 
           break;
 
@@ -81,7 +83,7 @@ public class Tienda {
 
         case "4":
 
-
+          venderProducto();
 
           break;
 
@@ -95,9 +97,15 @@ public class Tienda {
 
         case "6":
 
+        mostrar_menu = false;
+
 
 
           break;
+
+        case "7":
+
+          agregarDatosDePrueba();
 
 
 
@@ -175,7 +183,7 @@ public class Tienda {
 
 
 
-  static public void registrarProductoFisico(){
+  static public void registrarProductoFisico() {
 
     System.out.println("Ingrese el nombre del juego");
 
@@ -209,7 +217,7 @@ public class Tienda {
 
       System.out.println("Juego agregado");
 
-    }else{
+    } else {
 
       System.err.println("No se pudo agregar :C");
 
@@ -219,7 +227,7 @@ public class Tienda {
 
 
 
-  static public void registrarProductoDigital(){
+  static public void registrarProductoDigital() {
 
     System.out.println("Ingrese el nombre del juego");
 
@@ -259,7 +267,7 @@ public class Tienda {
 
       System.out.println("Juego agregado");
 
-    }else{
+    } else {
 
       System.err.println("No se pudo agregar :C");
 
@@ -269,30 +277,172 @@ public class Tienda {
 
 
 
+  static public void listarInventario() {
 
-
-  static public void listarInventario(){
-
-    System.out.println("*****BODEGA******");
+    System.out.println("****INVENTARIO DE JUEGOS******");
 
 
 
-    for (ProductoFisico productoFisico : coleccion_juegos_fisicos) {
+    System.out.println("****INVENTARIO DE JUEGOS Físicos******");
 
-      System.out.println( productoFisico.mostrarInfo() );
+
+
+    for (ProductoFisico juego_fisico : coleccion_juegos_fisicos) {
+
+      System.out.println(juego_fisico.mostrarInfo());
+
+      ;
+
+    }
+
+
+
+    System.out.println("****INVENTARIO DE JUEGOS DIGITAL******");
+
+    for (ProductoDigital juego_digital : coleccion_juegos_digitales) {
+
+      System.out.println(juego_digital.mostrarInfo());
 
     }
 
 
-
-    for (ProductoDigital productoDigital : coleccion_juegos_digitales) {
-
-      System.out.println( productoDigital.mostrarInfo() );
-
-    }
 
   }
 
 
 
+  static void agregarDatosDePrueba() {
+
+    System.out.println("Agregando juegos fisicos");
+
+
+
+    coleccion_juegos_fisicos.add(new ProductoFisico("Pokémon Perla", 27000, 20, 3000));
+
+
+
+    coleccion_juegos_fisicos.add(new ProductoFisico("Pokémon Diamante", 27000, 14, 3000));
+
+
+
+    coleccion_juegos_fisicos.add(new ProductoFisico("GTA V", 32000, 26, 3000));
+
+
+
+    coleccion_juegos_fisicos.add(new ProductoFisico("Majoras Mask", 150000, 2, 3000));
+
+
+
+    coleccion_juegos_fisicos.add(new ProductoFisico("PayDay2", 6000, 6, 3000));
+
+
+
+    coleccion_juegos_digitales.add(new ProductoDigital("Halo", 9000, 20, 45, "PC"));
+
+
+
+    coleccion_juegos_digitales.add(new ProductoDigital("Balatro", 12000, 46, 5, "PC"));
+
+
+
+    System.out.println("********DATOS DE PRUEBA CARGADOS******");
+
+
+
+  }
+
+
+
+
+
+  static void buscarProductoPorNombre(){
+
+    System.out.println("Ingrese nombre del juego: ");
+
+    String nombre_juego = sc.nextLine();
+
+
+
+    for(ProductoFisico juego_fisico : coleccion_juegos_fisicos){
+
+      if (juego_fisico.getNombre().contains(nombre_juego)) {
+
+        System.out.println(juego_fisico.mostrarInfo());
+
+      }
+
+    }
+
+
+
+    for(ProductoDigital juego_digital : coleccion_juegos_digitales){
+
+      if (juego_digital.getNombre().contains(nombre_juego)) {
+
+        System.out.println(juego_digital.mostrarInfo());
+
+      }
+
+    }
+
+  }
+
+  static void venderProducto(){
+
+    boolean VENDERSTOCK = true;
+
+    while(VENDERSTOCK) {
+
+    System.out.println("¿Que tipo de juego deseas comprar?");
+    System.out.println("1. Juego Fisico");
+    System.out.println("2. Juego Digital");
+    System.out.println("3. Salir");
+
+    String opcion = sc.nextLine();
+
+    switch (opcion) {
+      case "1":
+
+        venderjuegofisico();
+
+        break;
+
+      case "2":
+        
+        venderjuegodigital();
+
+        break;
+
+      case "3":
+        VENDERSTOCK = false;
+        break;
+
+      default:
+        System.out.println("Ingrese una opción válida");
+        break;
+    }
+  }
+  }
+static void venderjuegofisico(){
+  int contador = 0;
+   for (ProductoFisico productoFisico : coleccion_juegos_fisicos) {
+    contador += 1;
+  System.out.println(contador + ". " + productoFisico.getNombre() +": Tiene un precio de $"+ productoFisico.calcularPrecioFinal() + ". Y tiene un stock de: "+  productoFisico.getStock());
+ }
+ System.out.println("¿Qué juego deseas comprar?");
+ int Juego_a_comprar = Integer.parseInt(sc.nextLine());
+ Juego_a_comprar -= 1;
+ System.out.println(coleccion_juegos_fisicos.get(Juego_a_comprar).mostrarInfo());
+
 }
+static void venderjuegodigital(){
+    int contador = 0;
+   for (ProductoDigital productoFisico : coleccion_juegos_digitales) {
+    contador += 1;
+  System.out.println(contador + ". " + productoFisico.getNombre() +": Tiene un precio de $"+ productoFisico.calcularPrecioFinal() + ". Y tiene un stock de: "+  productoFisico.getStock());
+ }
+ System.out.println("¿Qué juego deseas comprar?");
+
+}
+}
+

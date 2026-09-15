@@ -48,7 +48,7 @@ public class ProductoDigital extends Producto{
 
   public String mostrarInfo() {
 
-    return super.mostrarInfo() + " . Descuento de " + this.descuento + "% " + " . [PLATAFORMA] " + this.plataforma;
+    return super.mostrarInfo() + " . Descuento de " + this.descuento + "% " + " . [PLATAFORMA] " + this.plataforma + " El precio final es de: $" + this.calcularPrecioFinal();
 
   }
 
