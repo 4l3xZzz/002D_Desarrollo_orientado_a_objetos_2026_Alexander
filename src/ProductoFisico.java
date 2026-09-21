@@ -1,23 +1,23 @@
 public class ProductoFisico extends Producto{
-    private int costoEnvio;
+    private int costroEnvio;
 
-    ProductoFisico(String nombre, int precioBase, int stock, int costoEnvio){
+    public ProductoFisico(String nombre, int precioBase, int stock, int costroEnvio) {
         super(nombre, precioBase, stock);
-        this.costoEnvio = costoEnvio;
+        this.costroEnvio = costroEnvio;
     }
-    
+
     @Override
     public int calcularPrecioFinal() {
-        return this.getPrecioBase() + this.costoEnvio;
+        return this.getPrecioBase() + this.getCostoEnvio();
     }
 
     public int getCostoEnvio(){
-    return this.costoEnvio;
+        return this.costroEnvio;
     }
 
     @Override
     public String mostrarInfo() {
-        return super.mostrarInfo() + " . Costo de envio: $" + this.costoEnvio + " El precio final es de: $" + this.calcularPrecioFinal();
+        return super.mostrarInfo() + ". *Costo de envio: $" + this.getCostoEnvio() + " (EL PRECIO FINAL SERIA DE: $" + this.calcularPrecioFinal() + ")";
     }
 
     

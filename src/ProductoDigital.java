@@ -1,58 +1,28 @@
 public class ProductoDigital extends Producto{
+    private int descuento;
+    private String plataforma;
 
-  private int descuento;
+    public ProductoDigital(String nombre, int precioBase, int stock, int descuento, String plataforma) {
+        super(nombre, precioBase, stock);
+        this.descuento = descuento;
+        this.plataforma = plataforma;
+    }
 
-  private String plataforma;
+    @Override
+    public int calcularPrecioFinal() {
+        return this.getPrecioBase() - ((this.getPrecioBase() * this.getDecuento()) / 100);
+    }
+    
+    public int getDecuento(){
+        return this.descuento;
+    }
 
+    public String getPlataforma(){
+        return this.plataforma;
+    }
 
-
-  ProductoDigital(String nombre, int precioBase, int stock, int descuento, String plataforma){
-
-    super(nombre, precioBase, stock);
-
-    this.descuento = descuento;
-
-    this.plataforma = plataforma;
-
-  }
-
-
-
-  @Override
-
-  public int calcularPrecioFinal() {
-
-    return this.getPrecioBase() - (this.getPrecioBase() * this.descuento )/ 100;
-
-  }
-
-
-
-  public int getDescuento(){
-
-    return this.descuento;
-
-  }
-
-
-
-  public String getPlataforma(){
-
-    return this.getPlataforma();
-
-  }
-
-
-
-  @Override
-
-  public String mostrarInfo() {
-
-    return super.mostrarInfo() + " . Descuento de " + this.descuento + "% " + " . [PLATAFORMA] " + this.plataforma + " El precio final es de: $" + this.calcularPrecioFinal();
-
-  }
-
-
-
+    @Override
+    public String mostrarInfo() {
+        return super.mostrarInfo() + " La plataforma es: " + this.getPlataforma() + " El descuento es del %" + this.getDecuento() + " El precio final es de: $" + this.calcularPrecioFinal();
+    }
 }
-
