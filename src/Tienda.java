@@ -392,6 +392,7 @@ public class Tienda {
         coleccionjuegosfisicos.add(new ProductoFisico("Mario Kart 8", 40000, 8, 3500));
         coleccionjuegosfisicos.add(new ProductoFisico("Resident Evil 4", 32000, 14, 2800));
         coleccionjuegosfisicos.add(new ProductoFisico("Spider-Man", 30000, 20, 2500));
+        
     }
 
 }
